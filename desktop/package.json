@@ -1,0 +1,46 @@
+{
+  "name": "plancost-desktop",
+  "productName": "PlanCost",
+  "version": "1.2.0",
+  "description": "โปรแกรมใบสอบถามต้นทุน / การผลิต — ใช้ฐานข้อมูลในเครื่อง หรือต่อเครื่องกลาง",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.plancost.desktop",
+    "productName": "PlanCost",
+    "files": [
+      "main.js",
+      "preload.js",
+      "proxy.js",
+      "setup.html"
+    ],
+    "extraResources": [
+      {
+        "from": "../public",
+        "to": "public",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "PlanCost-${version}.exe"
+    },
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    }
+  }
+}

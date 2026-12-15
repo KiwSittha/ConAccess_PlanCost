@@ -1,0 +1,21 @@
+{
+  "name": "access-api",
+  "version": "1.0.0",
+  "description": "Express.js API สำหรับอ่าน/บันทึกข้อมูลใน Microsoft Access ภายในวงแลน",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "serve": "node start-api.js",
+    "dev": "node --watch server.js",
+    "test": "node --test \"test/unit/*.test.js\"",
+    "test:api": "node --test --test-concurrency=1 \"test/api/*.test.js\"",
+    "test:perf": "node --test \"test/perf/*.test.js\"",
+    "test:all": "npm test && npm run test:api",
+    "build:ui": "npm --prefix frontend run build"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^5.1.0",
+    "odbc": "^2.4.9"
+  }
+}

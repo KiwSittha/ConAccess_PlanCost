@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlanCost — ใบสอบถามต้นทุน / การผลิต</title>
+  <link rel="icon" href="../logo.jpeg">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="mode-cost">
+  <div class="app">
+    <nav class="side" aria-label="เมนูหลัก">
+      <div class="brand"><img src="../logo.jpeg" alt=""><div><strong>PlanCost</strong><span>ใบสอบถามต้นทุน / การผลิต</span></div></div>
+      <a href="#list" data-nav="list" class="nav-item"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>รายการใบสอบถาม</a>
+      <a href="#new" data-nav="new" class="nav-item"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>ฟอร์มใหม่</a>
+      <a href="#pdfs" data-nav="pdfs" class="nav-item"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>PDF ล่าสุด</a>
+      <div class="side-fill"></div>
+      <div class="conn">
+        <div><span class="dot" id="dotDb"></span><span id="txtDb">กำลังเชื่อมต่อ Access…</span></div>
+        <div class="xl-row">
+          <span class="dot" id="dotXl"></span><span id="txtXl">Excel: กำลังตรวจ…</span>
+        </div>
+        <div class="xl-hint" id="hintXl"></div>
+        <button type="button" class="link-btn" id="btnLogout" hidden>ออกจากระบบ</button>
+      </div>
+    </nav>
+
+    <main class="main">
+      <!-- ===== รายการ ===== -->
+      <section class="view" id="view-list" hidden>
+        <div class="page-head">
+          <div><h1>รายการใบสอบถาม</h1><p class="muted" id="listCount">กำลังโหลด…</p></div>
+          <button class="btn primary" id="btnNew2" type="button">+ ฟอร์มใหม่</button>
+        </div>
+        <div class="toolbar">
+          <label class="search"><span class="sr-only">ค้นหา</span><input id="search" type="search" placeholder="ค้นหาเลขที่ต้นทุน โครงการ หรือลูกค้า" autocomplete="off"></label>
+          <label class="inline">สถานะ <select id="fStatus"><option value="">ทั้งหมด</option><option value="W">W — กำลังทำ</option><option value="C">C — เสร็จแล้ว</option></select></label>
+          <label class="inline"><input type="checkbox" id="fHasNo" checked> เฉพาะที่มีเลขที่</label>
+          <label class="inline">แสดง <select id="fLimit"><option>50</option><option selected>200</option><option>1000</option></select></label>
+          <button class="btn" id="btnReload" type="button">รีเฟรช</button>
+        </div>
+        <div class="list-wrap">
+          <div class="table-wrap">
+            <table class="grid-table" id="listTable">
+              <thead><tr><th>เลขที่ต้นทุน</th><th>ครั้งที่</th><th>โครงการ</th><th>ลูกค้า</th><th class="num">kVA</th><th>S/O</th><th>สถานะ</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <aside class="detail" id="detail" aria-label="รายละเอียดรายการที่เลือก">
+            <p class="muted">เลือกรายการทางซ้ายเพื่อดูรายละเอียด</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ===== ฟอร์ม ===== -->
+      <section class="view" id="view-form" hidden>
+        <div class="form-bar">
+          <a href="#list" class="btn ghost" id="btnBack">‹ รายการ</a>
+          <div class="ids">
+            <label class="inline">วันที่รับ <input class="in" data-extra="xADATE" placeholder="วว/ดด/ปป" style="width:96px"></label>
+            <label class="inline">เลขที่ <input class="in strong" data-in="N2" placeholder="กรอกข้อมูล" style="width:150px"></label>
+            <label class="inline">แก้ไขครั้งที่ <input class="in" data-in="O5" style="width:56px"></label>
+            <span class="save-state" id="saveState"></span>
+          </div>
+          <div class="bar-right">
+            <div class="seg" role="radiogroup" aria-label="ประเภทใบสอบถาม">
+              <button type="button" role="radio" data-setmode="cost">สอบถามต้นทุน</button>
+              <button type="button" role="radio" data-setmode="production">สอบถามการผลิตหม้อแปลง</button>
+            </div>
+            <button class="btn primary" id="btnReview" type="button">ตรวจสอบและบันทึก…</button>
+            <button class="btn" id="btnPdf" type="button">สร้าง PDF…</button>
+          </div>
+        </div>
+        <div class="form-wrap">
+          <nav class="sec-nav" id="secNav" aria-label="หมวดของฟอร์ม"></nav>
+          <div class="form-body" id="formBody"></div>
+          <aside class="checks" aria-label="ความครบถ้วนของฟอร์ม">
+            <h2>ตรวจตามชีต Check Err</h2>
+            <p class="muted small">Excel ตรวจตอนสร้าง PDF ผลล่าสุดแสดงที่นี่</p>
+            <ul id="checkList"><li class="muted small">ยังไม่ได้ตรวจ</li></ul>
+            <div class="legend"><span class="db-sample"></span> ช่องขอบน้ำเงิน = บันทึกลง Access<br>ช่องอื่นใช้แค่ตอนพิมพ์ PDF</div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ===== PDF ล่าสุด ===== -->
+      <section class="view" id="view-pdfs" hidden>
+        <div class="page-head"><div><h1>PDF ล่าสุด</h1><p class="muted">PDF ที่สร้างจากเครื่องนี้</p></div></div>
+        <div class="table-wrap"><table class="grid-table" id="pdfTable"><thead><tr><th>ไฟล์</th><th>สร้างเมื่อ</th><th></th></tr></thead><tbody></tbody></table></div>
+      </section>
+
+      <footer class="status"><span id="statusText">พร้อม</span><span id="statusDb"></span><span>แม่แบบ: PlanCost2020UI-Rev10.xlsm</span></footer>
+    </main>
+  </div>
+
+  <!-- ===== หน้าต่างตรวจสอบก่อนบันทึก ===== -->
+  <div class="overlay" id="dlgReview" hidden>
+    <div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="rvTitle">
+      <div class="dlg-head"><div><h2 id="rvTitle">ตรวจสอบก่อนบันทึก</h2><div class="dlg-sub" id="rvSub"></div></div><button class="x" type="button" data-close>×</button></div>
+      <div class="dlg-body" id="rvBody"></div>
+    </div>
+  </div>
+
+  <!-- ===== หน้าต่างสร้าง PDF ===== -->
+  <div class="overlay" id="dlgPdf" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="pdfTitle">
+      <div class="dlg-head"><h2 id="pdfTitle">สร้าง PDF</h2><button class="x" type="button" data-close>×</button></div>
+      <div class="dlg-body" id="pdfBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../plancost.mapping.js"></script>
+  <script src="form-def.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

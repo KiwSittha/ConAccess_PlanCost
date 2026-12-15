@@ -1,0 +1,12 @@
+{
+  "secret": "QuNsXIU6X7UIHG6WnkMgmWyHkes8fZpFUm-Gud0JtM8",
+  "users": [
+    {
+      "name": "KiwSittha",
+      "salt": "aVPo1qCyVKokLDmXc0YG4Q",
+      "hash": "WiPnl8zgy0WdV3Yw2qkOKNvOPjCRfZeLmkuN1TZg1C4",
+      "created": "2026-12-11T06:55:58.636Z",
+      "changed": "2026-12-11T06:56:19.763Z"
+    }
+  ]
+}

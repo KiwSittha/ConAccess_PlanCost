@@ -1,0 +1,24 @@
+API พร้อมใช้งานที่ http://localhost:8000
+API พร้อมใช้งานที่ http://localhost:8000
+2026-12-11T02:22:46.826Z PDF ต้นทุน prep=5 powershell=0 excelStart=0 open=0 preOpen=2635 write=689 calc=14 check=85 total=1005 writes=46 writesSkipped=93 fast=true warm=true
+2026-12-11T02:23:12.179Z PDF ต้นทุน prep=1 powershell=0 excelStart=0 open=0 preOpen=1847 write=306 calc=2 check=7 export=1384 total=1740 writes=47 writesSkipped=92 fast=true warm=true
+API พร้อมใช้งานที่ http://localhost:8000
+2026-12-11T02:28:46.279Z PDF ต้นทุน prep=5 powershell=1698 excelStart=2456 open=2888 write=1184 calc=15 check=30 export=1165 total=9442 writes=47 writesSkipped=92 fast=true warm=false
+API พร้อมใช้งานที่ http://localhost:8000
+2026-12-11T02:36:42.740Z PDF ต้นทุน prep=6 powershell=1676 excelStart=2449 open=2997 write=1530 calc=21 check=102 total=8782 writes=46 writesSkipped=93 fast=true warm=false
+2026-12-11T02:36:54.817Z PDF ต้นทุน prep=2 powershell=1855 excelStart=2325 open=3168 write=2263 calc=36 check=778 total=10429 writes=46 writesSkipped=93 fast=true warm=false
+2026-12-11T02:37:10.226Z PDF ต้นทุน prep=3 powershell=1525 excelStart=2462 open=3389 write=1263 calc=18 check=96 total=8757 writes=46 writesSkipped=93 fast=true warm=false
+2026-12-11T02:37:24.340Z PDF ต้นทุน prep=3 powershell=1428 excelStart=1981 open=2913 write=811 calc=16 check=89 export=1965 total=9207 writes=46 writesSkipped=93 fast=true warm=false
+2026-12-11T02:38:27.306Z PDF ต้นทุน prep=4 powershell=1614 excelStart=2496 open=2779 write=970 calc=16 check=90 total=7970 writes=46 writesSkipped=93 fast=true warm=false
+API พร้อมใช้งานที่ http://localhost:8000
+2026-12-11T02:47:43.198Z PDF ต้นทุน prep=6 powershell=1546 excelStart=2319 open=3150 write=1227 calc=20 check=134 total=8403 writes=46 writesSkipped=93 fast=true warm=false
+2026-12-11T02:47:59.887Z PDF ต้นทุน prep=3 powershell=1559 excelStart=2710 open=3148 write=1060 calc=16 check=116 export=2407 total=11021 writes=46 writesSkipped=93 fast=true warm=false
+API พร้อมใช้งานที่ http://localhost:8000
+2026-12-11T03:00:46.160Z PDF ต้นทุน prep=4 powershell=0 excelStart=0 open=0 preOpen=2524 write=1031 calc=17 check=119 total=1391 writes=46 writesSkipped=93 fast=true warm=true
+2026-12-11T03:00:52.555Z PDF ต้นทุน prep=2 powershell=0 excelStart=0 open=0 preOpen=2432 write=294 calc=2 check=97 export=3437 total=4727 writes=46 writesSkipped=93 fast=true warm=true
+API พร้อมใช้งานที่ http://localhost:8000
+2026-12-11T03:12:36.017Z PDF ใบสอบถามการผลิต prep=6 powershell=1572 excelStart=2346 open=2953 write=809 calc=20 check=100 total=7807 writes=22 writesSkipped=112 fast=true warm=false
+2026-12-11T03:12:49.079Z PDF ใบสอบถามการผลิต prep=2 powershell=1425 excelStart=1953 open=2939 write=811 calc=21 check=106 export=2271 total=9529 writes=22 writesSkipped=112 fast=true warm=false
+2026-12-11T04:17:11.276Z PDF ใบสอบถามการผลิต prep=3 powershell=2259 excelStart=4173 open=5195 write=1869 calc=25 check=205 total=13731 writes=58 writesSkipped=81 fast=true warm=false
+2026-12-11T04:17:34.951Z PDF ต้นทุน prep=2 powershell=0 excelStart=0 open=0 preOpen=3094 write=1518 calc=21 check=180 total=2162 writes=58 writesSkipped=81 fast=true warm=true
+2026-12-11T04:17:47.213Z PDF ต้นทุน prep=2 powershell=0 excelStart=0 open=0 preOpen=2688 write=431 calc=2 check=149 export=4384 total=5028 writes=58 writesSkipped=81 fast=true warm=true

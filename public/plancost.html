@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ใบสอบถามต้นทุน / การผลิต</title>
+  <link rel="icon" href="logo.jpeg">
+  <link rel="stylesheet" href="plancost.css">
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand">
+      <img src="logo.jpeg" alt="">
+      <div>
+        <strong>ใบสอบถามต้นทุน / การผลิต</strong>
+        <span id="recordInfo" class="muted">ฟอร์มใหม่ (ยังไม่ได้บันทึก)</span>
+      </div>
+    </div>
+
+    <div class="search">
+      <label for="search" class="sr-only">ค้นหาเลขที่ต้นทุน</label>
+      <input id="search" type="search" placeholder="ค้นหาเลขที่ต้นทุน…" autocomplete="off">
+      <ul id="results" class="results" hidden></ul>
+    </div>
+
+    <div class="actions">
+      <button id="btnNew" type="button">ฟอร์มใหม่</button>
+      <button id="btnSave" type="button" class="primary">บันทึก</button>
+      <button id="btnCost" type="button">PDF ใบสอบถามต้นทุน</button>
+      <button id="btnProd" type="button">PDF ใบสอบถามการผลิต</button>
+      <label class="zoom">ขนาด
+        <select id="zoom">
+          <option value="0.8">80%</option>
+          <option value="0.9">90%</option>
+          <option value="1" selected>100%</option>
+          <option value="1.1">110%</option>
+          <option value="1.25">125%</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+  <main class="workspace">
+    <div id="sheetWrap" class="sheet-wrap">
+      <div id="sheet" class="sheet" aria-label="ฟอร์มกรอกข้อมูล"></div>
+    </div>
+  </main>
+
+  <div id="busy" class="busy" hidden><div class="spinner"></div><span id="busyText">กำลังทำงาน…</span></div>
+
+  <script src="plancost.mapping.js"></script>
+  <script src="plancost.js"></script>
+</body>
+</html>
